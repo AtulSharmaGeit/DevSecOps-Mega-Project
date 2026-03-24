@@ -1,4 +1,4 @@
-# 🚀 DevSecOps Mega Project
+# 🚀 DevSecOps Capstone Project
 
 ## 📌 Project Overview
 Designed and deployed a **production-grade DevSecOps ecosystem** on AWS for a cloud-native **.NET application**.  
