@@ -1,0 +1,61 @@
+pipeline {
+  agent any
+
+  environment {
+    DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds')
+    SONARQUBE_SERVER = 'SonarQube'
+  }
+
+  stages {
+    stage('Clone Repo') {
+      steps {
+        git branch: 'main', url: 'https://github.com/<your-username>/<repo>.git'
+      }
+    }
+
+    stage('Secret Scan - Gitleaks') {
+      steps {
+        sh './jenkins/scripts/scan.sh'
+      }
+    }
+
+    stage('Build .NET App') {
+      steps {
+        sh './jenkins/scripts/build.sh'
+      }
+    }
+
+    stage('SonarQube Analysis') {
+      steps {
+        withSonarQubeEnv('SonarQube') {
+          sh 'dotnet sonarscanner begin /k:"project-key" /d:sonar.login=$SONARQUBE_TOKEN'
+          sh 'dotnet build'
+          sh 'dotnet sonarscanner end /d:sonar.login=$SONARQUBE_TOKEN'
+        }
+      }
+    }
+
+    stage('Docker Build & Push') {
+      steps {
+        sh './jenkins/scripts/deploy.sh'
+      }
+    }
+
+    stage('Deploy to EKS') {
+      steps {
+        sh 'kubectl apply -f k8s/app/'
+        sh 'kubectl rollout status deployment/dotnet-app -n default'
+      }
+    }
+  }
+
+  post {
+    always {
+      emailext(
+        subject: "Pipeline Status - Build #${BUILD_NUMBER}",
+        body: "Pipeline completed. Check SonarQube, Trivy, and deployment status.",
+        to: "team@example.com"
+      )
+    }
+  }
+}

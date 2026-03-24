@@ -1,0 +1,11 @@
+# Always use LF for shell scripts
+*.sh text eol=lf
+
+# Terraform, YAML, JSON also LF
+*.tf text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+
+# Windows batch files can use CRLF
+*.bat text eol=crlf

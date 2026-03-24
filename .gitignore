@@ -1,0 +1,53 @@
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.log
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Kubernetes
+*.yaml~
+*.yml~
+.kube/
+*.out
+
+# Jenkins
+jenkins/workspace/
+jenkins/jobs/
+jenkins/secrets/
+jenkins/*.log
+
+# SonarQube & Nexus
+sonar-nexus/data/
+sonar-nexus/logs/
+nexus-data/
+
+# Docker
+*.tar
+*.pid
+*.sock
+
+# Node/.NET (if app has frontend/backend)
+node_modules/
+bin/
+obj/
+*.dll
+*.exe
+
+# Reports / Scans
+gitleaks-report.json
+trivy-report.json
+coverage/
+reports/
+
+# Secrets
+.env
+*.key
+*.pem
+*.crt

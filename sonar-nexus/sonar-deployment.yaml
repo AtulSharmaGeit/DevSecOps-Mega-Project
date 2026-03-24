@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sonarqube
+  namespace: security
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sonarqube
+  template:
+    metadata:
+      labels:
+        app: sonarqube
+    spec:
+      containers:
+      - name: sonarqube
+        image: sonarqube:9.9-community
+        ports:
+        - containerPort: 9000
+        env:
+        - name: SONARQUBE_JDBC_URL
+          value: "jdbc:postgresql://postgres:5432/sonar"
+        - name: SONARQUBE_JDBC_USERNAME
+          value: "sonar"
+        - name: SONARQUBE_JDBC_PASSWORD
+          value: "sonarpass"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sonarqube
+  namespace: security
+spec:
+  type: NodePort
+  ports:
+  - port: 9000
+    targetPort: 9000
+    nodePort: 32000
+  selector:
+    app: sonarqube
